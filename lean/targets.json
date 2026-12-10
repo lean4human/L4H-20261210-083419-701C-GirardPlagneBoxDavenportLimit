@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083419-701C-GirardPlagneBoxDavenportLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $d$ and $m$, let $B_{d,m}=[-m,m]^d\\cap\\mathbb Z^d$. Let $A_{d,m}$ be the set of lengths of minimal zero-sum sequences over $B_{d,m}$ that use exactly $d+1$ distinct vectors.\n\nProve that for every positive integer $d$, the set $A_{d,m}$ is nonempty and bounded above for every positive integer $m$, and that, writing $D^{(d+1)}(B_{d,m})=\\max A_{d,m}$, the limit\n$$\n\\lim_{m\\to\\infty}\\frac{D^{(d+1)}(B_{d,m})}{m^d}\n$$\nexists in $\\mathbb R$.",
+          "title": "Girard–Plagne conjecture on the fixed-support Davenport limit of integer boxes",
+          "value": "The limit gives the leading coefficient of the longest minimal zero-sum sequence with exactly $d+1$ distinct vectors in an expanding integer box of fixed dimension $d$."
+        },
+        "zh": {
+          "statement": "对正整数 $d$ 和 $m$，记 $B_{d,m}=[-m,m]^d\\cap\\mathbb Z^d$。令 $A_{d,m}$ 为 $B_{d,m}$ 中恰好使用 $d+1$ 个不同向量的极小零和序列的长度集合。\n\n证明对每个正整数 $d$，每个正整数 $m$ 对应的 $A_{d,m}$ 都非空且有上界，并且记 $D^{(d+1)}(B_{d,m})=\\max A_{d,m}$ 后，极限\n$$\n\\lim_{m\\to\\infty}\\frac{D^{(d+1)}(B_{d,m})}{m^d}\n$$\n在 $\\mathbb R$ 中存在。",
+          "title": "Girard–Plagne 关于整数盒固定支撑大小的 Davenport 极限猜想",
+          "value": "固定维数 $d$，让整数盒的半径趋于无穷。这个极限给出恰含 $d+1$ 个不同向量的极小零和序列最大长度的首项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Girard",
+          "Alain Plagne"
+        ],
+        "locator": "§2, final paragraph, printed and PDF p. 4, immediately after Theorem 5.",
+        "path": "README.md",
+        "prior_credit": "Benjamin Girard and Alain Plagne pose the convergence conjecture in §2, p. 4. They note the elementary d = 1 case and cite Theorems 1 and 5 for d = 2 and d = 3. The TrureTuring theorem result proves the conjecture in every positive dimension. The companion theorem girard_plagne_box_limit gives the limit as the maximum absolute determinant of a square matrix formed by adding a row of ones above a d-by-(d+1) sign matrix.",
+        "revision": "8599792b2af61d4e4c9de596e15a6246b1b3d3d5",
+        "sha256": "005f6ccd11b77c86f4b4c7eeea08a3a199dd31c876c2437177b50cd76f888bb0"
+      },
+      "state": "preparing",
+      "target_digest": "b6c85faa6ed7d65cc8021500ad5f4852616bc56fcb5a26ef57dcb2d7597aa6da"
+    }
+  }
 }
