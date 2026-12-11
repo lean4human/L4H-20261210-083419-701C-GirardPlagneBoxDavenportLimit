@@ -24,6 +24,30 @@
           "value": "固定维数 $d$，让整数盒的半径趋于无穷。这个极限给出恰含 $d+1$ 个不同向量的极小零和序列最大长度的首项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement covers d=1 and m=1. The original paper gives convergence for d=1,2,3. Radius zero is outside the finite-radius maximum assertions and does not affect natural atTop.",
+        "correspondence": {
+          "conclusion": "The length set is nonempty and bounded for every positive radius and its natural supremum normalized by the real radius power converges to some real L for every positive dimension.",
+          "correspondence": "A finite sequence up to reordering corresponds to a finitely supported natural multiplicity function on the integer lattice. Pointwise order describes subsequences, the sum counts multiplicities and the support cardinality fixes the number of distinct vectors.",
+          "definitions": "Section 1 p. 1 defines sequence, length, support and minimal zero-sum. Section 2 p. 2 defines D^(d+1) as the maximal length with support size d+1. The integer box is encoded by coordinatewise absolute values.",
+          "hypotheses": "The frozen manuscript and Lean target use positive natural dimensions and radii. Eligibility requires nonempty finite multiplicities, zero total, no nonempty proper zero-sum subsequence, box inclusion and exactly d+1 distinct vectors.",
+          "reviewer": "site-review-H2div-IkFxhncEkJVoS89GVFbN8r0HSahmUMISevRkc",
+          "scope": "The subject is the unnumbered positive convergence conjecture in Section 2 p. 4. The unrestricted Davenport exact-value and extremal-uniqueness conjectures in dimensions two and three have separate source locations on pp. 3–4.",
+          "source_statement": "Section 2, printed and PDF page 4, final paragraph of arXiv:2610.16562v1 immediately after Theorem 5 asks whether the fixed-support Davenport ratio has a limit for every integer d ≥ 1."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines total, minimality, lengths and D directly. The solution cites the pinned GirardPlagneBoxLimit.result declaration. Server-side elaboration and proof CI will check the citation against the frozen target.",
+        "domains": "Natural dimensions and radii at least one, vectors in Fin d → ℤ, multiplicities and lengths in ℕ, ratios and limits in ℝ. Natural atTop expresses the integer-radius limit.",
+        "evidence": {
+          "audit_sha256": "932ef943199597ca066a255568df419e4b9b2573b716be3b3d16e55e49faea5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "129a443ef6857a7c84aecb720e98da802ac3c469c5e2fbbfd14c60c01a3af70c"
+        },
+        "nonvacuity": "For every d≥1 the d coordinate basis vectors together with the all-minus-one vector, once each, are distinct and lie in every positive-radius box. A nonempty zero-sum submultiset must include all of them. Thus the specified sequence family is meaningful in every allowed dimension.",
+        "preparer": "site-publication-8599792b2af61d4e4c9de596e15a6246b1b3d3d5",
+        "reviewer": "site-review-H2div-IkFxhncEkJVoS89GVFbN8r0HSahmUMISevRkc",
+        "source_sha256": "005f6ccd11b77c86f4b4c7eeea08a3a199dd31c876c2437177b50cd76f888bb0",
+        "target_digest": "b6c85faa6ed7d65cc8021500ad5f4852616bc56fcb5a26ef57dcb2d7597aa6da"
+      },
       "source": {
         "authors": [
           "Benjamin Girard",
@@ -35,7 +59,7 @@
         "revision": "8599792b2af61d4e4c9de596e15a6246b1b3d3d5",
         "sha256": "005f6ccd11b77c86f4b4c7eeea08a3a199dd31c876c2437177b50cd76f888bb0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b6c85faa6ed7d65cc8021500ad5f4852616bc56fcb5a26ef57dcb2d7597aa6da"
     }
   }

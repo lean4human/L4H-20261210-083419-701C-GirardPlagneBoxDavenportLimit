@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints −m and m in every coordinate are included. Radius one and dimension one are permitted.",
+      "clause": "integer-box",
+      "conclusion": "Every distinct vector with positive multiplicity lies in the given box.",
+      "definitions": "The type Fin d → ℤ represents the integer lattice. The coordinatewise absolute-value inequality expresses the closed symmetric integer box.",
+      "dependencies": "The membership condition uses Mathlib integer absolute values, finite indexing and the coercion of the natural radius.",
+      "hypotheses": "The hypotheses 1 ≤ d and 1 ≤ m in the main target supply the stipulated positive integers.",
+      "nonvacuity": "For any d ≥ 1, the d coordinate basis vectors and the all-minus-one vector fit within the radius-one integer box.",
+      "quantifiers": "The main target quantifies all natural dimensions and radii at least one.",
+      "scope_and_credit": "The box convention is defined in Section 1 p. 1 and specialized to equal radii in Section 2 p. 2 by Girard and Plagne.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty selection and the whole sequence are excluded from the proper nonempty subsequence test. Repeated vectors are allowed.",
+      "clause": "minimality",
+      "conclusion": "The three conjuncts capture the manuscript minimal zero-sum property in the abelian group of integer vectors.",
+      "definitions": "The total is the sum of integer multiples of each vector by its multiplicity. Pointwise order expresses subsequence selection up to reordering.",
+      "dependencies": "The preceding total definition uses Finsupp.sum and integer scalar multiplication on functions Fin d → ℤ.",
+      "hypotheses": "The predicate requires f to be nonzero and its total to vanish, and imposes nonzero total on each nonempty proper selection from f.",
+      "nonvacuity": "The coordinate basis vectors together with the all-minus-one vector sum to zero, and every nonempty zero-sum selection from them must contain each vector.",
+      "quantifiers": "Every finitely supported natural multiplicity function g bounded pointwise by f is considered in the subsequence quantifier.",
+      "scope_and_credit": "This is the minimality definition on p. 1 of Girard and Plagne. Nonemptiness is explicit in the manuscript and forced by the required positive support size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one requires two distinct support vectors. Repetition contributes to length while preserving the number of distinct vectors.",
+      "clause": "exact-support-length",
+      "conclusion": "The comprehension contains all and only the lengths of the specified sequences, giving the correct set over which to maximize.",
+      "definitions": "Finsupp.support contains precisely vectors of nonzero multiplicity. Its cardinality counts distinct vectors and the sum of multiplicities is length.",
+      "dependencies": "The length set depends on the earlier minimality and total definitions, finite support cardinality and a natural-valued finitely supported sum.",
+      "hypotheses": "Minimality, box membership, exact support cardinality and the recorded length are simultaneous conditions on the same witness.",
+      "nonvacuity": "At every positive radius the basis vectors together with the all-minus-one vector form a minimal zero-sum sequence of d+1 distinct vectors.",
+      "quantifiers": "A length L is included exactly when a qualifying finite multiplicity function f exists. The main target specializes the support parameter k to d+1.",
+      "scope_and_credit": "The paper defines support and length on p. 1 and D^(d+1) as the maximum for exact support size d+1 in the opening paragraph of Section 2 p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertions include m=1 and d=1. Radius zero is outside the maximum obligation and does not affect the limit at natural infinity.",
+      "clause": "maximum-exists",
+      "conclusion": "The eligible length set has an attained finite maximum at every positive radius, so the maximum in the normalized ratio is meaningful.",
+      "definitions": "D is defined using the supremum of a set of natural lengths. For a nonempty bounded set of natural numbers this supremum is an attained maximum.",
+      "dependencies": "The target uses sSup on natural lengths. The pinned upstream result on lines 663–666 explicitly supplies nonemptiness and boundedness.",
+      "hypotheses": "Nonemptiness and boundedness are conjuncts of the desired result for the given d, with each m required to be positive.",
+      "nonvacuity": "The basis-vector sequence supplies at least one eligible length. Boundedness is a separate obligation on the full set of eligible lengths.",
+      "quantifiers": "For each positive natural dimension both properties are demanded universally at every positive natural radius.",
+      "scope_and_credit": "The paper calls D^(d+1) a maximal length on p. 2. The frozen statement makes the well-definedness of that maximum explicit, as in the registered upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter atTop on ℕ is eventually supported on positive radii, so the totalized quotient at zero does not affect convergence. Dimensions one through three are included.",
+      "clause": "real-limit",
+      "conclusion": "The normalized fixed-support Davenport sequence has a finite real limit for every positive dimension, in the positive direction of the conjecture.",
+      "definitions": "The function casts the maximal natural length to ℝ, divides by the real radius raised to the fixed d and takes the natural atTop filter.",
+      "dependencies": "The limit uses Filter.Tendsto into nhds L, the sSup maximum and real powers by a natural exponent. Upstream girard_plagne_box_limit gives the explicit value delta d.",
+      "hypotheses": "The dimension is positive and the preceding conjunct ensures finite maxima at every positive radius. The radius tends to infinity through naturals.",
+      "nonvacuity": "The preceding conjunct ensures existence of each positive-radius maximum and the denominators at those radii are positive.",
+      "quantifiers": "The universal outer dimension is fixed first, then a real limit L may be chosen depending on that dimension.",
+      "scope_and_credit": "This is the Girard and Plagne unnumbered conjecture at the end of Section 2 p. 4. The original paper establishes d=1,2,3 and the separate TrureTuring theorem covers all positive d.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "129a443ef6857a7c84aecb720e98da802ac3c469c5e2fbbfd14c60c01a3af70c",
+  "repository": "lean4human/L4H-20261210-083419-701C-GirardPlagneBoxDavenportLimit",
+  "reviewer_operation": "site-review-H2div-IkFxhncEkJVoS89GVFbN8r0HSahmUMISevRkc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper introduction and all sections through the references were checked. Page 1 defines sequence, support, sum and minimality, page 2 defines the exact-support maximum and page 4 after Theorem 5 states the positive convergence conjecture in every positive dimension. The five anchored clauses cover the integer box, minimality, exact support and length, existence of the maximum, and the real limit. Both decoded language versions match the frozen mathematical content. The paper separately poses unrestricted Davenport exact values and extremal uniqueness in dimensions two and three, whose coordinates are recorded in review evidence. The frozen target retains every positive dimension and radius with the literal fixed-support ratio, corresponding to the complete conjecture. The finite-radius maximum conditions make the ratio well defined.",
+  "source_digest": "005f6ccd11b77c86f4b4c7eeea08a3a199dd31c876c2437177b50cd76f888bb0",
+  "target_id": "proposition"
+}

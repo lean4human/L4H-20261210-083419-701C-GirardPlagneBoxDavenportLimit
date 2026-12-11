@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $d$ and $m$, let $B_{d,m}=[-m,m]^d\\cap\\mathbb Z^d$.",
+      "id": "integer-box",
+      "lean_fragment": "(↑f.support : Set (Fin d → ℤ)) ⊆ {v : Fin d → ℤ | ∀ i, |v i| ≤ (m : ℕ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A minimal zero-sum sequence is nonempty, has vector sum zero, and has no nonempty proper subsequence with sum zero.",
+      "id": "minimality",
+      "lean_fragment": "f ≠ 0 ∧ GirardPlagneBoxTarget.total f = 0 ∧\n    ∀ g : (Fin d → ℤ) →₀ ℕ, g ≤ f → g ≠ 0 → g ≠ f → GirardPlagneBoxTarget.total g ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_{d,m}$ be the set of lengths of minimal zero-sum sequences over $B_{d,m}$ that use exactly $d+1$ distinct vectors.",
+      "id": "exact-support-length",
+      "lean_fragment": "{L | ∃ f : (Fin d → ℤ) →₀ ℕ, GirardPlagneBoxTarget.isMinimalZeroSum f ∧\n    (↑f.support : Set (Fin d → ℤ)) ⊆ {v : Fin d → ℤ | ∀ i, |v i| ≤ (m : ℕ)} ∧\n    f.support.card = k ∧ (f.sum fun _ n => n) = L}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $d$, the set $A_{d,m}$ is nonempty and bounded above for every positive integer $m$",
+      "id": "maximum-exists",
+      "lean_fragment": "(∀ m : ℕ, 1 ≤ m →\n      (GirardPlagneBoxTarget.lengths d m (d + 1)).Nonempty ∧\n        BddAbove (GirardPlagneBoxTarget.lengths d m (d + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that, writing $D^{(d+1)}(B_{d,m})=\\max A_{d,m}$, the limit\n$$\n\\lim_{m\\to\\infty}\\frac{D^{(d+1)}(B_{d,m})}{m^d}\n$$\nexists in $\\mathbb R$.",
+      "id": "real-limit",
+      "lean_fragment": "∃ L : ℝ, Filter.Tendsto\n      (fun m : ℕ => (GirardPlagneBoxTarget.D d m (d + 1) : ℝ) / (m : ℝ) ^ d)\n      Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8599792b2af61d4e4c9de596e15a6246b1b3d3d5",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes existence of the normalized fixed-support Davenport limit in every positive dimension and requires that the finite-radius maxima are well defined. TrureTuring has a separately documented proof giving the explicit limit.",
+      "credit": "Benjamin Girard and Alain Plagne posed the conjecture in Section 2, page 4 of arXiv:2610.16562v1 (12 October 2026), with dimensions one through three established there. The general proof is recorded in TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "For a fixed positive dimension, the authors ask whether the maximal length of a minimal zero-sum sequence supported on exactly d+1 vectors has a limiting leading coefficient as the symmetric integer box grows.",
+      "statement": "For positive integers $d$ and $m$, let $B_{d,m}=[-m,m]^d\\cap\\mathbb Z^d$. Let $A_{d,m}$ be the set of lengths of minimal zero-sum sequences over $B_{d,m}$ that use exactly $d+1$ distinct vectors.\n\nProve that for every positive integer $d$, the set $A_{d,m}$ is nonempty and bounded above for every positive integer $m$, and that, writing $D^{(d+1)}(B_{d,m})=\\max A_{d,m}$, the limit\n$$\n\\lim_{m\\to\\infty}\\frac{D^{(d+1)}(B_{d,m})}{m^d}\n$$\nexists in $\\mathbb R$.",
+      "title": "Girard–Plagne conjecture on the fixed-support Davenport limit of integer boxes"
+    },
+    "zh": {
+      "contribution": "本命题将每个正维数中固定支撑大小的 Davenport 极限存在性形式化，同时明确要求每个正半径的长度集合非空且有界。已登记的 TrureTuring 证明给出该极限的具体值。",
+      "credit": "Benjamin Girard 与 Alain Plagne 于 2026 年 10 月 12 日的 arXiv:2610.16562v1 第 2 节第 4 页提出该猜想，原文已有一至三维的结论。TrureTuring 的一般维数解答登记在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "固定正整数维数，逐渐扩大对称整数盒。作者研究恰由 d+1 个不同向量支撑的极小零和序列最大长度，并问其除以半径的 d 次幂后是否收敛。",
+      "statement": "对正整数 $d$ 和 $m$，记 $B_{d,m}=[-m,m]^d\\cap\\mathbb Z^d$。令 $A_{d,m}$ 为 $B_{d,m}$ 中恰好使用 $d+1$ 个不同向量的极小零和序列的长度集合。\n\n证明对每个正整数 $d$，每个正整数 $m$ 对应的 $A_{d,m}$ 都非空且有上界，并且记 $D^{(d+1)}(B_{d,m})=\\max A_{d,m}$ 后，极限\n$$\n\\lim_{m\\to\\infty}\\frac{D^{(d+1)}(B_{d,m})}{m^d}\n$$\n在 $\\mathbb R$ 中存在。",
+      "title": "Girard–Plagne 关于整数盒固定支撑大小的 Davenport 极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083419-701C-GirardPlagneBoxDavenportLimit",
+  "review_scope": {
+    "boundary_cases": "The statement covers d=1 and m=1. The original paper gives convergence for d=1,2,3. Radius zero is outside the finite-radius maximum assertions and does not affect natural atTop.",
+    "correspondence": {
+      "conclusion": "The length set is nonempty and bounded for every positive radius and its natural supremum normalized by the real radius power converges to some real L for every positive dimension.",
+      "correspondence": "A finite sequence up to reordering corresponds to a finitely supported natural multiplicity function on the integer lattice. Pointwise order describes subsequences, the sum counts multiplicities and the support cardinality fixes the number of distinct vectors.",
+      "definitions": "Section 1 p. 1 defines sequence, length, support and minimal zero-sum. Section 2 p. 2 defines D^(d+1) as the maximal length with support size d+1. The integer box is encoded by coordinatewise absolute values.",
+      "hypotheses": "The frozen manuscript and Lean target use positive natural dimensions and radii. Eligibility requires nonempty finite multiplicities, zero total, no nonempty proper zero-sum subsequence, box inclusion and exactly d+1 distinct vectors.",
+      "reviewer": "site-review-H2div-IkFxhncEkJVoS89GVFbN8r0HSahmUMISevRkc",
+      "scope": "The subject is the unnumbered positive convergence conjecture in Section 2 p. 4. The unrestricted Davenport exact-value and extremal-uniqueness conjectures in dimensions two and three have separate source locations on pp. 3–4.",
+      "source_statement": "Section 2, printed and PDF page 4, final paragraph of arXiv:2610.16562v1 immediately after Theorem 5 asks whether the fixed-support Davenport ratio has a limit for every integer d ≥ 1."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines total, minimality, lengths and D directly. The solution cites the pinned GirardPlagneBoxLimit.result declaration. Server-side elaboration and proof CI will check the citation against the frozen target.",
+    "domains": "Natural dimensions and radii at least one, vectors in Fin d → ℤ, multiplicities and lengths in ℕ, ratios and limits in ℝ. Natural atTop expresses the integer-radius limit.",
+    "nonvacuity": "For every d≥1 the d coordinate basis vectors together with the all-minus-one vector, once each, are distinct and lie in every positive-radius box. A nonempty zero-sum submultiset must include all of them. Thus the specified sequence family is meaningful in every allowed dimension.",
+    "preparer": "site-publication-8599792b2af61d4e4c9de596e15a6246b1b3d3d5",
+    "reviewer": "site-review-H2div-IkFxhncEkJVoS89GVFbN8r0HSahmUMISevRkc",
+    "source_sha256": "005f6ccd11b77c86f4b4c7eeea08a3a199dd31c876c2437177b50cd76f888bb0",
+    "target_digest": "b6c85faa6ed7d65cc8021500ad5f4852616bc56fcb5a26ef57dcb2d7597aa6da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Girard",
+      "Alain Plagne"
+    ],
+    "locator": "§2, final paragraph, printed and PDF p. 4, immediately after Theorem 5.",
+    "path": "README.md",
+    "prior_credit": "Benjamin Girard and Alain Plagne pose the convergence conjecture in §2, p. 4. They note the elementary d = 1 case and cite Theorems 1 and 5 for d = 2 and d = 3. The TrureTuring theorem result proves the conjecture in every positive dimension. The companion theorem girard_plagne_box_limit gives the limit as the maximum absolute determinant of a square matrix formed by adding a row of ones above a d-by-(d+1) sign matrix.",
+    "revision": "8599792b2af61d4e4c9de596e15a6246b1b3d3d5",
+    "sha256": "005f6ccd11b77c86f4b4c7eeea08a3a199dd31c876c2437177b50cd76f888bb0"
+  },
+  "source_digest": "005f6ccd11b77c86f4b4c7eeea08a3a199dd31c876c2437177b50cd76f888bb0",
+  "sources": {
+    "README.md": {
+      "sha256": "005f6ccd11b77c86f4b4c7eeea08a3a199dd31c876c2437177b50cd76f888bb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- SPDX-License-Identifier: Apache-2.0\n-- Formulation adapted from TrureTuring at 1161e97e2525bf5f234321685d4420c8c52f30a4.\n-- https://github.com/the-omega-institute/trureturing/blob/1161e97e2525bf5f234321685d4420c8c52f30a4/D5/S3/Arith/Lattices/CofactorKernel.lean\n-- https://github.com/the-omega-institute/trureturing/blob/1161e97e2525bf5f234321685d4420c8c52f30a4/D5/S3/Arith/Lattices/GirardPlagneBoxLimit.lean\n\ndef GirardPlagneBoxTarget.total {d : ℕ} (f : (Fin d → ℤ) →₀ ℕ) : Fin d → ℤ :=\n  f.sum (fun v n => (n : ℤ) • v)\n\ndef GirardPlagneBoxTarget.isMinimalZeroSum {d : ℕ} (f : (Fin d → ℤ) →₀ ℕ) : Prop :=\n  f ≠ 0 ∧ GirardPlagneBoxTarget.total f = 0 ∧\n    ∀ g : (Fin d → ℤ) →₀ ℕ, g ≤ f → g ≠ 0 → g ≠ f → GirardPlagneBoxTarget.total g ≠ 0\n\ndef GirardPlagneBoxTarget.lengths (d m k : ℕ) : Set ℕ :=\n  {L | ∃ f : (Fin d → ℤ) →₀ ℕ, GirardPlagneBoxTarget.isMinimalZeroSum f ∧\n    (↑f.support : Set (Fin d → ℤ)) ⊆ {v : Fin d → ℤ | ∀ i, |v i| ≤ (m : ℕ)} ∧\n    f.support.card = k ∧ (f.sum fun _ n => n) = L}\n\nnoncomputable def GirardPlagneBoxTarget.D (d m k : ℕ) : ℕ :=\n  sSup (GirardPlagneBoxTarget.lengths d m k)\n\n/-- Girard and Plagne, arXiv:2610.16562v1, §2, p. 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 1 ≤ d →\n    (∀ m : ℕ, 1 ≤ m →\n      (GirardPlagneBoxTarget.lengths d m (d + 1)).Nonempty ∧\n        BddAbove (GirardPlagneBoxTarget.lengths d m (d + 1))) ∧\n    ∃ L : ℝ, Filter.Tendsto\n      (fun m : ℕ => (GirardPlagneBoxTarget.D d m (d + 1) : ℝ) / (m : ℝ) ^ d)\n      Filter.atTop (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "b6c85faa6ed7d65cc8021500ad5f4852616bc56fcb5a26ef57dcb2d7597aa6da"
+  },
+  "target_id": "proposition"
+}
